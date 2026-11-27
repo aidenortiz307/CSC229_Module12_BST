@@ -14,6 +14,7 @@ public class BinarySearchTree {
     }
 
     public void insert(Integer data) {
+
         System.out.print("[input: " + data + "]");
         if (root == null) {
             this.root = new BstNode(data);
@@ -26,6 +27,7 @@ public class BinarySearchTree {
     }
 
     private BstNode insertNode(BstNode root, Integer data) {
+
         BstNode tmpNode = null;
         System.out.print(" ->" + root.getData());
         if (root.getData() >= data) {
@@ -53,15 +55,16 @@ public class BinarySearchTree {
     }
 
     private void doInOrder(BstNode root) {
+
         // Print left, node, then right.
         if (root == null) return;
         doInOrder(root.getLeft());
         System.out.print(root.getData() + " ");
-        doInOrder(root.getRight());
+        doInOrder(root.getRight()); 
     }
-
-    public void preOrderTraversal() {
+        public void preOrderTraversal() {
         doPreOrder(this.root);
+         
     }
 
     private void doPreOrder(BstNode node) {
@@ -73,8 +76,11 @@ public class BinarySearchTree {
     }
 
     public Integer findHeight() {
+
         return height(root);
     }
+
+    
 
     private int height(BstNode node) {
         // Count edges. Empty tree is -1; a leaf is 0.
@@ -98,11 +104,13 @@ public class BinarySearchTree {
         }
         return -1;
     }
-
-    public void print() {
-        System.out.println("\n==== BST Print ===== \n");
+    
+   public void print() {
+       System.out.println("\n==== BST Print ===== \n");
         print("", root, false);
+        
     }
+
 
     private void print(String prefix, BstNode node, boolean isLeft) {
         // Print the tree sideways.
